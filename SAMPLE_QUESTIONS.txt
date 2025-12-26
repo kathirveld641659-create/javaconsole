@@ -1,0 +1,131 @@
+/**
+ * SAMPLE QUESTIONS - QUICK START GUIDE
+ * 
+ * Use these sample questions to quickly test the Quiz Management System
+ * Admin Password: admin123
+ * 
+ * How to Add Sample Questions:
+ * 1. Run the application (java Main)
+ * 2. Select "Login as Admin"
+ * 3. Enter password: admin123
+ * 4. Select "Add a new question"
+ * 5. Enter the question details as shown below
+ * 6. Repeat for each question
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 1: General Knowledge
+ * ================================================================================
+ * Question: What is the capital of France?
+ * Option 1: London
+ * Option 2: Berlin
+ * Option 3: Paris
+ * Option 4: Madrid
+ * Correct Answer: 3 (Paris)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 2: Science
+ * ================================================================================
+ * Question: What is the chemical symbol for Gold?
+ * Option 1: Gd
+ * Option 2: Ag
+ * Option 3: Au
+ * Option 4: Go
+ * Correct Answer: 3 (Au)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 3: History
+ * ================================================================================
+ * Question: In which year did World War II end?
+ * Option 1: 1943
+ * Option 2: 1944
+ * Option 3: 1945
+ * Option 4: 1946
+ * Correct Answer: 3 (1945)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 4: Geography
+ * ================================================================================
+ * Question: Which is the largest ocean in the world?
+ * Option 1: Atlantic Ocean
+ * Option 2: Indian Ocean
+ * Option 3: Arctic Ocean
+ * Option 4: Pacific Ocean
+ * Correct Answer: 4 (Pacific Ocean)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 5: Literature
+ * ================================================================================
+ * Question: Who wrote the novel "1984"?
+ * Option 1: George Orwell
+ * Option 2: Aldous Huxley
+ * Option 3: Ray Bradbury
+ * Option 4: Isaac Asimov
+ * Correct Answer: 1 (George Orwell)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 6: Mathematics
+ * ================================================================================
+ * Question: What is the square root of 144?
+ * Option 1: 10
+ * Option 2: 12
+ * Option 3: 14
+ * Option 4: 16
+ * Correct Answer: 2 (12)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 7: Technology
+ * ================================================================================
+ * Question: What does CPU stand for?
+ * Option 1: Central Processing Unit
+ * Option 2: Central Processor Unit
+ * Option 3: Central Process Unit
+ * Option 4: Core Processing Unit
+ * Correct Answer: 1 (Central Processing Unit)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 8: Biology
+ * ================================================================================
+ * Question: How many chambers does a human heart have?
+ * Option 1: Two
+ * Option 2: Three
+ * Option 3: Four
+ * Option 4: Five
+ * Correct Answer: 3 (Four)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 9: Sports
+ * ================================================================================
+ * Question: How many players are on a basketball team on the court?
+ * Option 1: 4
+ * Option 2: 5
+ * Option 3: 6
+ * Option 4: 7
+ * Correct Answer: 2 (5)
+ * 
+ * ================================================================================
+ * SAMPLE QUESTION 10: Art
+ * ================================================================================
+ * Question: Who painted the Mona Lisa?
+ * Option 1: Michelangelo
+ * Option 2: Leonardo da Vinci
+ * Option 3: Raphael
+ * Option 4: Donatello
+ * Correct Answer: 2 (Leonardo da Vinci)
+ * 
+ * ================================================================================
+ * 
+ * TESTING TIPS:
+ * 1. Add at least 5 questions before testing as a user
+ * 2. Test the admin features: add, edit, delete, view
+ * 3. Test user quiz with correct and incorrect answers
+ * 4. Check the final score calculation
+ * 5. Verify that all results are displayed correctly
+ * 6. Test that questions persist after closing and reopening the app
+ * 
+ * Expected Results After Quiz:
+ * - Score shows correct count and percentage
+ * - Each question shows your answer and if it was correct
+ * - Wrong answers show the correct answer
+ * - Performance feedback is displayed based on percentage
+ * 
+ */
