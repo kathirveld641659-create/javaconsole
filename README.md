@@ -1,13 +1,373 @@
 <div align="center">
 
-# 📝 Quiz Management System
+<h1>📝 Quiz Management System</h1>
 
-**A feature-rich, role-based Java console application for managing and taking multiple-choice quizzes.**
+<p>A role-based Java console application for creating, managing, and taking multiple-choice quizzes.</p>
 
-![Java](https://img.shields.io/badge/Java-8%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Build](https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-8+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![OOP](https://img.shields.io/badge/OOP-Design-5C6BC0?style=for-the-badge&logo=buffer&logoColor=white)
+![Serialization](https://img.shields.io/badge/Serialization-File%20I%2FO-43A047?style=for-the-badge&logo=files&logoColor=white)
+![Admin](https://img.shields.io/badge/Role-Admin-E53935?style=for-the-badge&logo=shield&logoColor=white)
+![User](https://img.shields.io/badge/Role-User-1E88E5?style=for-the-badge&logo=person&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Cross--Platform-8E24AA?style=for-the-badge&logo=linux&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-00ACC1?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
+
+</div>
+
+---
+
+## 🗂️ Table of Contents
+
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Architecture](#-architecture)
+- [Project Structure](#-project-structure)
+- [Prerequisites](#-prerequisites)
+- [Getting Started](#-getting-started)
+- [Usage Guide](#-usage-guide)
+- [Application Flow](#-application-flow)
+- [Data Persistence](#-data-persistence)
+- [Changing the Admin Password](#-changing-the-admin-password)
+- [Troubleshooting](#-troubleshooting)
+- [Future Enhancements](#-future-enhancements)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+---
+
+## 🌟 Overview
+
+**Quiz Management System** is a fully functional, console-based Java application that delivers a complete end-to-end quiz platform — from content creation to quiz delivery and scoring. It uses a **role-based access control** model with two distinct roles:
+
+- 🔐 **Administrator** — manages the question bank (add, edit, delete, view)
+- 👤 **User** — takes quizzes and receives instant scored feedback
+
+Built on core Java with **Object Serialization** for data persistence, the system runs on any platform with JDK 8+ and requires no external dependencies.
+
+---
+
+## ✨ Key Features
+
+### 🔐 For Administrators
+- **Secure Login** — Password-protected admin panel (default: `admin123`)
+- **Add Questions** — Create multiple-choice questions with 4 options and a correct answer
+- **Edit Questions** — Update question text, options, or correct answer at any time
+- **Delete Questions** — Remove questions with a confirmation step to prevent accidents
+- **View All Questions** — Review the full question bank with answers before a quiz
+
+### 👤 For Users
+- **Name-based Login** — No password needed; just enter your name to begin
+- **Take Quiz** — Answer all available questions one by one in sequence
+- **Instant Feedback** — See ✓ Correct or ✗ Incorrect immediately after each answer
+- **Detailed Score Report** — Final score, percentage, and per-question breakdown
+- **Correct Answer Display** — The right answer is shown for every wrong response
+
+### ⚙️ System-wide
+- **Auto-save & Auto-load** — Question bank persists across sessions via Java Serialization
+- **Input Validation** — Handles invalid types and out-of-range entries gracefully
+- **Cross-Platform Scripts** — `compile.bat` (Windows) and `compile.sh` (Linux/macOS)
+- **Clean Console UI** — Formatted banners, separators, and Unicode icons throughout
+
+---
+
+## 🏗️ Architecture
+
+The project follows a clean **Object-Oriented Design** — five focused classes, each with a single responsibility:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                          Main.java                          │
+│            (Entry Point & Main Menu Controller)             │
+└──────────────────────┬───────────────────┬──────────────────┘
+                       │                   │
+           ┌───────────▼──────┐   ┌────────▼────────────┐
+           │   Admin.java     │   │     User.java        │
+           │  (Admin Panel &  │   │  (Quiz Interface &   │
+           │   CRUD Ops)      │   │   Scoring Engine)    │
+           └───────┬──────────┘   └────────┬─────────────┘
+                   │                       │
+           ┌───────▼───────────────────────▼──────────┐
+           │                 Quiz.java                 │
+           │    (Question Store & File I/O Manager)    │
+           └───────────────────┬──────────────────────┘
+                               │
+                   ┌───────────▼────────────┐
+                   │      Question.java      │
+                   │  (Serializable Entity)  │
+                   └───────────┬────────────┘
+                               │
+                   ┌───────────▼────────────┐
+                   │      questions.txt      │
+                   │  (Binary Data Store)    │
+                   └────────────────────────┘
+```
+
+---
+
+## 📁 Project Structure
+
+```
+java-console-project/
+│
+├── Main.java           # Entry point — main menu & role-based routing
+├── Admin.java          # Admin panel — full CRUD on questions
+├── User.java           # User interface — quiz flow, scoring, results
+├── Quiz.java           # Question store — ArrayList + file I/O
+├── Question.java       # Question model — implements Serializable
+│
+├── compile.bat         # Windows: one-click compile & run
+├── compile.sh          # Linux/macOS: compile & run script
+│
+├── questions.txt       # Auto-generated binary question database
+├── README.md           # Project documentation (this file)
+└── QUICKSTART.md       # Quick setup reference
+```
+
+| Class | Responsibility |
+|---|---|
+| `Main.java` | Bootstraps app, shows main menu, routes to Admin or User |
+| `Admin.java` | Admin sub-menu, all question CRUD operations |
+| `User.java` | Quiz session management, answer evaluation, results display |
+| `Quiz.java` | Holds `ArrayList<Question>`, serializes/deserializes to `questions.txt` |
+| `Question.java` | Stores question text, 4 options, and correct answer index |
+
+---
+
+## ✅ Prerequisites
+
+You only need one thing installed:
+
+- **Java Development Kit (JDK) 8 or higher**
+  - 🔗 [Adoptium Temurin](https://adoptium.net/) *(recommended, free)*
+  - 🔗 [Oracle JDK](https://www.oracle.com/java/technologies/downloads/)
+
+Verify your installation:
+
+```bash
+java -version
+javac -version
+```
+
+Both should print `1.8` or higher.
+
+---
+
+## 🚀 Getting Started
+
+### 🪟 Option 1 — Windows (Recommended)
+
+Double-click `compile.bat`, or open Command Prompt and run:
+
+```cmd
+compile.bat
+```
+
+Enter **`Y`** when prompted to launch immediately after compilation.
+
+---
+
+### 🐧 Option 2 — Linux / macOS
+
+```bash
+# Make executable (first time only)
+chmod +x compile.sh
+
+# Compile and run
+./compile.sh
+```
+
+---
+
+### 💻 Option 3 — Manual (Any OS)
+
+```bash
+# Compile
+javac *.java
+
+# Run
+java Main
+```
+
+---
+
+## 📋 Usage Guide
+
+### Step 1 — Add Questions as Admin
+
+1. Launch the app → enter **`1`** (Login as Admin)
+2. Password: **`admin123`**
+3. Enter **`1`** → Add a new question
+4. Enter question text → 4 options → correct answer number (1–4)
+5. Repeat for more questions → **`5`** to return to Main Menu
+
+### Step 2 — Take a Quiz as User
+
+1. Enter **`2`** (Login as User) → type your name
+2. Enter **`1`** → Take a Quiz
+3. Answer each question (type 1–4 + Enter)
+4. View your **final score**, **percentage**, and **full breakdown**
+
+---
+
+### 🖥️ Console Menu Layout
+
+**Main Menu**
+```
+======================================================================
+MAIN MENU
+======================================================================
+1. Login as Admin
+2. Login as User
+3. Exit Application
+======================================================================
+```
+
+**Admin Panel**
+```
+======================================================================
+ADMIN PANEL
+======================================================================
+1. Add a new question
+2. Edit an existing question
+3. Delete a question
+4. View all questions
+5. Back to Main Menu
+======================================================================
+```
+
+**User Panel**
+```
+======================================================================
+USER PANEL
+======================================================================
+1. Take a Quiz
+2. Quiz Instructions
+3. Back to Main Menu
+======================================================================
+```
+
+---
+
+## 🔄 Application Flow
+
+```
+                    ┌─────────────────────┐
+                    │   Start Application  │
+                    └──────────┬──────────┘
+                               │
+                    ┌──────────▼──────────┐
+                    │      Main Menu       │
+                    └────┬───────────┬────┘
+                         │           │
+             ┌───────────▼──┐   ┌────▼──────────────┐
+             │  Admin Login  │   │    User Login      │
+             │ (Password)    │   │   (Name entry)     │
+             └───────┬───────┘   └──────┬─────────────┘
+                     │                  │
+             ┌───────▼───────┐   ┌──────▼─────────────┐
+             │  Admin Panel  │   │    User Panel       │
+             │  ─ Add Q      │   │  ─ Take Quiz        │
+             │  ─ Edit Q     │   │    ├─ Question      │
+             │  ─ Delete Q   │   │    ├─ Answer        │
+             │  ─ View All   │   │    ├─ Feedback      │
+             └───────────────┘   │    └─ Score Report  │
+                                 └────────────────────┘
+```
+
+---
+
+## 💾 Data Persistence
+
+| Behavior | Detail |
+|---|---|
+| **Auto-save** | Written to disk after every Add, Edit, or Delete |
+| **Auto-load** | Loaded from `questions.txt` on every startup |
+| **Share** | Send `questions.txt` to share your question bank |
+| **Reset** | Delete `questions.txt` to start fresh — recreated on next add |
+
+> ⚠️ `questions.txt` stores **binary serialized data** — do not edit it in a text editor.
+
+---
+
+## 🔧 Changing the Admin Password
+
+Find this block in `Main.java` inside `adminLogin()`:
+
+```java
+if (password.equals("admin123")) {
+    // Authenticated
+}
+```
+
+Replace `"admin123"` with your new password, then recompile:
+
+```bash
+javac *.java
+```
+
+---
+
+## 🐛 Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| `cannot find symbol` | Source files split across folders | Run `javac *.java` from the project directory |
+| `Could not find or load main class Main` | Not compiled yet | Run `javac *.java` first, then `java Main` |
+| Questions gone after restart | `questions.txt` deleted or corrupted | Delete the file and re-add questions via Admin |
+| Input not responding | Non-numeric input entered | Always press **Enter**; use numbers for menus |
+| `InvalidClassException` on start | Serialization version mismatch | Delete `questions.txt` and restart |
+| Wrong answer flagged as correct | Correct answer number set wrong on add | Edit the question in Admin panel |
+
+---
+
+## 🚀 Future Enhancements
+
+- [ ] **Timed Quizzes** — Per-question countdown timer
+- [ ] **Difficulty Levels** — Easy / Medium / Hard tags on questions
+- [ ] **Question Categories** — Science, History, Math, etc.
+- [ ] **Multi-User Score Tracking** — Individual user history and stats
+- [ ] **Leaderboard** — Ranked performance across users
+- [ ] **Database Integration** — Replace file I/O with SQLite or MySQL
+- [ ] **GUI Interface** — Swing or JavaFX graphical frontend
+- [ ] **CSV / JSON Import** — Bulk question import from files
+- [ ] **Randomized Order** — Shuffle questions and options each session
+- [ ] **Secure Passwords** — Hashed admin credentials
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how:
+
+1. **Fork** this repository
+2. **Create** a feature branch:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+3. **Commit** with a clear message:
+   ```bash
+   git commit -m "feat: add timed quiz support"
+   ```
+4. **Push** and open a **Pull Request**
+
+Please write clean, well-commented code consistent with the existing style.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — free to use, modify, and distribute.
+
+---
+
+<div align="center">
+
+**Built with ☕ Java — Simple. Reliable. Extensible.**
+
+*For quick setup, see [QUICKSTART.md](QUICKSTART.md)*
+
+</div>
+
 
 </div>
 
@@ -370,5 +730,5 @@ This project is licensed under the **MIT License** — you are free to use, modi
 *For quick setup, see [QUICKSTART.md](QUICKSTART.md)*
 
 </div>
- 
+
  
